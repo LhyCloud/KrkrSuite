@@ -1,0 +1,15 @@
+D3DX9 Runtime Notice
+====================
+
+File: d3dx9_43.dll (x86, 32-bit)
+File version: 9.29.952.3111
+SHA-256: 0B28546BE22C71834501F7D7185EDE5D79742457331C7EE09EFC14490DD64F5F
+Source: Microsoft DirectX End-User Runtimes (June 2010)
+        https://www.microsoft.com/en-us/download/details.aspx?id=8109
+Archive: directx_Jun2010_redist.exe
+Archive SHA-256: 053F76DCBB28802E23341B6A787E3B0791C0FA5C8D4D011B1044172DBF89C73B
+
+This DLL is extracted unmodified from the official Microsoft DirectX
+redistributable and is included so KiriKiri games whose plugins load
+d3dx9_43.dll (for example older drawdeviceD3DZ plugins) can initialize.
+It is distributed under the terms of the Microsoft DirectX runtime license.

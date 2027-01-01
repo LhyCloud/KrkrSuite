@@ -1,0 +1,15 @@
+{
+  "id": "krkr2_2.32.2.426_x86",
+  "name": "KiriKiri2 2.32.2.426（x86）",
+  "version": "2.32.2.426",
+  "description": "KiriKiri2 2.32.2.426 32 位引擎，由 KrkrSuite 从最新源码使用 VS2019 自行编译为 KrkrEngine32.dll，通过 KrkrEngineStartW 在 KrkrLoad32 进程内直接启动；包含 TJS2 字节码兼容补丁与 DirectX 9 D3DX9 运行库（d3dx9_43.dll）。",
+  "kind": "dll",
+  "entry": "KrkrEngine32.dll",
+  "export": "KrkrEngineStartW",
+  "bits": 32,
+  "arch": "x86",
+  "required_files": [
+    "KrkrEngine32.dll",
+    "d3dx9_43.dll"
+  ]
+}
