@@ -39,9 +39,12 @@ public:
 	void Insert(int index, TMenuItem*);
 	int  IndexOf(TMenuItem*);
 	void InitMainMenuRoot();
+	void UpdateNativeMenu();
 protected:
 	void RebuildNativeMenu();
 	void RefreshUp();
+	void RegisterCommandIDs();
+	void UnregisterCommandIDs();
 public:
 
 	// イベント。クロージャー
@@ -75,3 +78,4 @@ public:
 extern TShortCut  TextToShortCut(const AnsiString&);
 extern AnsiString ShortCutToText(TShortCut);
 extern void ShortCutToKey( TShortCut ShortCut, Word & Key, TShiftState &Shift );
+extern bool TVPDispatchMenuCommand(UINT MenuID);

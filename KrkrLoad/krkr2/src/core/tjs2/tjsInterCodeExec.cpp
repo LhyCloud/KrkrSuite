@@ -21,6 +21,8 @@
 #include "tjsArray.h"
 #include "tjsDebug.h"
 #include "tjsOctPack.h"
+#include <stdio.h>
+#include <stdlib.h>
 
 #ifdef ENABLE_DEBUGGER
 #include "debugger.h"

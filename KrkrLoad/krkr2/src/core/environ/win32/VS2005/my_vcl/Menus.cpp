@@ -1,6 +1,8 @@
 #include "Menus.hpp"
+#include <map>
 
 static UINT g_nextMenuId = 0x6000;
+static std::map<UINT, TMenuItem*> g_menuIdMap;
 
 static std::wstring MenuTextToWide(const AnsiString& text)
 {
@@ -42,6 +44,7 @@ TMenuItem::TMenuItem(TComponent* owner) : TComponent(owner)
 }
 TMenuItem::~TMenuItem()
 {
+	UnregisterCommandIDs();
 	m_Children.clear();
 }
 
@@ -76,6 +79,7 @@ void TMenuItem::Click()
 void TMenuItem::Delete(int index)
 {
 	if(index < 0 || index >= (int)m_Children.size()) return;
+	if(m_Children[index]) m_Children[index]->UnregisterCommandIDs();
 	m_Children[index]->m_Parent = NULL;
 	m_Children.erase(m_Children.begin() + index);
 	m_Count = (int)m_Children.size();
@@ -112,6 +116,7 @@ void TMenuItem::setItems(int index, TMenuItem * item)
 		if(index == (int)m_Children.size()) Add(item);
 		return;
 	}
+	if(m_Children[index]) m_Children[index]->UnregisterCommandIDs();
 	if(m_Children[index]) m_Children[index]->m_Parent = NULL;
 	m_Children[index] = item;
 	if(item) item->m_Parent = this;
@@ -130,25 +135,52 @@ void TMenuItem::InitMainMenuRoot()
 	m_Handle = ::CreateMenu();
 }
 
+void TMenuItem::RegisterCommandIDs()
+{
+	if(m_MenuID) g_menuIdMap[m_MenuID] = this;
+	for(size_t i = 0; i < m_Children.size(); ++i)
+		if(m_Children[i]) m_Children[i]->RegisterCommandIDs();
+}
+
+void TMenuItem::UnregisterCommandIDs()
+{
+	if(m_MenuID)
+	{
+		std::map<UINT, TMenuItem*>::iterator it = g_menuIdMap.find(m_MenuID);
+		if(it != g_menuIdMap.end() && it->second == this) g_menuIdMap.erase(it);
+	}
+	for(size_t i = 0; i < m_Children.size(); ++i)
+		if(m_Children[i]) m_Children[i]->UnregisterCommandIDs();
+}
+
 void TMenuItem::RebuildNativeMenu()
 {
 	if(!m_Handle) m_Handle = ::CreatePopupMenu();
 	int oldcount = ::GetMenuItemCount(m_Handle);
 	for(int i = oldcount - 1; i >= 0; --i)
 		::RemoveMenu(m_Handle, (UINT)i, MF_BYPOSITION);
+	int insertpos = 0;
 	for(size_t i = 0; i < m_Children.size(); ++i)
 	{
 		TMenuItem* c = m_Children[i];
 		if(!c) continue;
 		if(!c->m_Handle) c->m_Handle = ::CreatePopupMenu();
 		if(c->m_MenuID == 0) c->m_MenuID = ++g_nextMenuId;
+		c->RegisterCommandIDs();
+		if(!c->m_Visible)
+		{
+			c->m_MenuIndex = -1;
+			continue;
+		}
 		std::wstring text = MenuTextToWide(c->m_Caption);
 		MENUITEMINFOW mii;
 		ZeroMemory(&mii, sizeof(mii));
 		mii.cbSize = sizeof(mii);
 		mii.fMask = MIIM_FTYPE | MIIM_STRING | MIIM_STATE | MIIM_ID;
 		mii.fType = MFT_STRING;
+		if(c->m_RadioItem) mii.fType |= MFT_RADIOCHECK;
 		mii.fState = c->m_Enabled ? MFS_ENABLED : MFS_DISABLED;
+		if(c->m_Checked) mii.fState |= MFS_CHECKED;
 		mii.wID = c->m_MenuID;
 		mii.dwTypeData = text.empty() ? NULL : &text[0];
 		mii.cch = (UINT)text.size();
@@ -157,15 +189,28 @@ void TMenuItem::RebuildNativeMenu()
 			mii.fMask |= MIIM_SUBMENU;
 			mii.hSubMenu = c->m_Handle;
 		}
-		::InsertMenuItemW(m_Handle, (UINT)i, TRUE, &mii);
-		c->m_MenuIndex = (int)i;
+		::InsertMenuItemW(m_Handle, (UINT)insertpos, TRUE, &mii);
+		c->m_MenuIndex = insertpos++;
 	}
+}
+
+void TMenuItem::UpdateNativeMenu()
+{
+	RefreshUp();
 }
 
 void TMenuItem::RefreshUp()
 {
 	RebuildNativeMenu();
 	if(m_Parent) m_Parent->RefreshUp();
+}
+
+bool TVPDispatchMenuCommand(UINT MenuID)
+{
+	std::map<UINT, TMenuItem*>::iterator it = g_menuIdMap.find(MenuID);
+	if(it == g_menuIdMap.end() || !it->second) return false;
+	it->second->Click();
+	return true;
 }
 
 //----------------------------------------------------------------------------

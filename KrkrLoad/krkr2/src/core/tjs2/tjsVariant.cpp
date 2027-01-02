@@ -15,6 +15,8 @@
 #include "tjsLex.h"
 #include "tjsUtils.h"
 #include "tjsDebug.h"
+#include <stdio.h>
+#include <stdlib.h>
 
 
 namespace TJS
@@ -1257,4 +1259,3 @@ void tTJSVariant::Persist(tjs_uint8 * dest)
 
 
 } // namespace TJS
-

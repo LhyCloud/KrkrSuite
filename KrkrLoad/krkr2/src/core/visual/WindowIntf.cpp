@@ -1022,7 +1022,7 @@ TJS_BEGIN_NATIVE_METHOD_DECL(/*func. name*/onCloseQuery)
 	TVP_ACTION_INVOKE_MEMBER("canClose");
 	TVP_ACTION_INVOKE_END(tTJSVariantClosure(objthis, objthis));
 */
-	_this->OnCloseQueryCalled((bool)*param[0]);
+	_this->OnCloseQueryCalled(param[0]->AsInteger() != 0);
 
 	return TJS_S_OK;
 }
@@ -1686,4 +1686,3 @@ TJS_END_NATIVE_PROP_DECL(primaryLayer)
 
 }
 //---------------------------------------------------------------------------
-

@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 
 #include "vcl_base.h"
 #include "Classes.hpp"
@@ -71,13 +71,51 @@ public:
 
 //----------------------------------------------------------------------------
 // TCustomRichEdit は略
+class TRichEditLines;
 class TRichEdit : public TCustomMemo
 {
+	friend class TRichEditLines;
+private:
+	TStrings* m_Lines;
+	bool m_Syncing;
+	bool m_IsRichEdit;
+	int m_EditLeft;
+	int m_EditTop;
+	int m_EditWidth;
+	int m_EditHeight;
+	bool m_EditVisible;
+	void CreateEditor();
+	void ApplyFontFormat();
+	void ApplyBackground();
+	void UpdateWindowStyle();
 public:
 	TRichEdit( TComponent* );
+	virtual ~TRichEdit();
 	PROPERTY(TStrings*, Lines);
 	PROPERTY(int, SelLength);
 	PROPERTY(AnsiString, SelText);
 	PROPERTY(int, SelStart);
+	virtual AnsiString getText() const;
+	virtual void setText(AnsiString);
+	virtual TColor getColor() const;
+	virtual void setColor(TColor);
+	virtual bool getReadOnly() const;
+	virtual void setReadOnly(bool);
+	virtual bool getWordWrap() const;
+	virtual void setWordWrap(bool);
+	virtual TScrollStyle getScrollBars() const;
+	virtual void setScrollBars(TScrollStyle);
+	virtual bool getVisible() const;
+	virtual void setVisible(bool);
+	virtual int getLeft() const;
+	virtual void setLeft(int);
+	virtual int getTop() const;
+	virtual void setTop(int);
+	virtual int getWidth() const;
+	virtual void setWidth(int);
+	virtual int getHeight() const;
+	virtual void setHeight(int);
+	void SyncFromEditorToLines();
+	void SyncFromLinesToEditor();
 //	SelStart
 };

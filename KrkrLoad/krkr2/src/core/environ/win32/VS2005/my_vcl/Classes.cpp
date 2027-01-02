@@ -1,4 +1,4 @@
-﻿#include "vcl.h"
+#include "vcl.h"
 #include "Classes.hpp"
 #include <map>
 #include <stdio.h>
@@ -132,6 +132,7 @@ void TStrings::setText(AnsiString str)
 	m_Strings.clear();
 
 	char * p0 = str.c_str();
+	if (p0 == NULL) return;
 	char * p1;
 	char ch;
 

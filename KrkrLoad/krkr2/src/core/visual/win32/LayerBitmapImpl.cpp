@@ -2253,7 +2253,9 @@ void tTVPNativeBaseBitmap::DrawTextSingle(const tTVPRect &destrect,
 	{
 		data = TVPGetCharacter(font, this, PrerenderedFont, AscentOfsX, AscentOfsY);
 
-		if(shlevel != 0)
+		// data is NULL when the character has no glyph (eg. unmapped in the
+		// active font/encoding).  Do not dereference it below.
+		if(data && shlevel != 0)
 		{
 			if(shlevel == 255 && shwidth == 0)
 			{

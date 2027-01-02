@@ -43,6 +43,13 @@
   `wuvorbis` 返回失败的问题；图像加载失败时按文件内容探测并解码 WebP，修复扩展名为 `.jpg` 的 WebP；
   本地路径会折叠重复的反斜杠，修复 `fstat` 移动存档时报“文件名、目录名或卷标语法不正确”的问题。
   WebP 解码使用 `source/KrkrLoad/libwebp/` 的精简 libwebp 源码。
+- **宽字符 GDI 函数初始化**：`TVPInitWideNativeFunctions()` 原先依赖 `#pragma startup`
+  （静态初始化阶段执行），以 DLL 形式加载时不会运行，导致 `procGetGlyphOutlineW`、
+  `procGetTextExtentPoint32W` 等函数指针为空；文本含非 ANSI 字符时回退到 `wctomb` 路径，
+  转换失败令 `TVPGetCharacter` 返回空指针，调用方在 `DrawTextSingle` 中对字形数据解引用时崩溃。
+  现在由 `KrkrEngineStartW` 在进入 `TVPRunEngineApplication` 之前显式调用该初始化函数，
+  `GetModuleHandleA` 失败时改用 `LoadLibraryA` 加载所在模块；`DrawTextSingle` 对取到的
+  `tTVPCharacterData` 指针增加判空保护。
 
 ## 构建
 

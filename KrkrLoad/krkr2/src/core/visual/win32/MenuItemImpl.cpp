@@ -138,6 +138,7 @@ void tTJSNI_MenuItem::SetCaption(const ttstr & caption)
 	Caption = caption;
 	MenuItem->AutoHotkeys = maManual;
 	MenuItem->Caption = caption.AsAnsiString();
+	MenuItem->UpdateNativeMenu();
 }
 //---------------------------------------------------------------------------
 void tTJSNI_MenuItem::GetCaption(ttstr & caption) const
@@ -150,6 +151,7 @@ void tTJSNI_MenuItem::SetChecked(bool b)
 {
 	if(!MenuItem) return;
 	MenuItem->Checked = b;
+	MenuItem->UpdateNativeMenu();
 }
 //---------------------------------------------------------------------------
 bool tTJSNI_MenuItem::GetChecked() const
@@ -162,6 +164,7 @@ void tTJSNI_MenuItem::SetEnabled(bool b)
 {
 	if(!MenuItem) return;
 	MenuItem->Enabled = b;
+	MenuItem->UpdateNativeMenu();
 }
 //---------------------------------------------------------------------------
 bool tTJSNI_MenuItem::GetEnabled() const
@@ -174,6 +177,7 @@ void tTJSNI_MenuItem::SetGroup(tjs_int g)
 {
 	if(!MenuItem) return;
 	MenuItem->GroupIndex = (BYTE)g;
+	MenuItem->UpdateNativeMenu();
 }
 //---------------------------------------------------------------------------
 tjs_int tTJSNI_MenuItem::GetGroup() const
@@ -186,6 +190,7 @@ void tTJSNI_MenuItem::SetRadio(bool b)
 {
 	if(!MenuItem) return;
 	MenuItem->RadioItem = b;
+	MenuItem->UpdateNativeMenu();
 }
 //---------------------------------------------------------------------------
 bool tTJSNI_MenuItem::GetRadio() const
@@ -198,6 +203,7 @@ void tTJSNI_MenuItem::SetShortcut(const ttstr & shortcut)
 {
 	if(!MenuItem) return;
 	MenuItem->ShortCut = TextToShortCut(shortcut.AsAnsiString());
+	MenuItem->UpdateNativeMenu();
 }
 //---------------------------------------------------------------------------
 void tTJSNI_MenuItem::GetShortcut(ttstr & shortcut) const
@@ -209,7 +215,7 @@ void tTJSNI_MenuItem::GetShortcut(ttstr & shortcut) const
 void tTJSNI_MenuItem::SetVisible(bool b)
 {
 	if(!MenuItem) return;
-	if(Window) Window->SetMenuBarVisible(b); else MenuItem->Visible = b;
+	if(Window) Window->SetMenuBarVisible(b); else { MenuItem->Visible = b; MenuItem->UpdateNativeMenu(); }
 }
 //---------------------------------------------------------------------------
 bool tTJSNI_MenuItem::GetVisible() const

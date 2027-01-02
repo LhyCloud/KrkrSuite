@@ -514,6 +514,11 @@ TTreeNode* TTreeNodes::Add(TTreeNode * node, const AnsiString & s)
 //----------------------------------------------------------------------------
 TCustomStatusBar::TCustomStatusBar( TComponent* owner ) : TWinControl(owner)
 {
+	if (m_wxWindow)
+	{
+		m_wxWindow->SetSize(0, 0, 100, 20);
+		m_wxWindow->Show(false);
+	}
 }
 //----------------------------------------------------------------------------
 //----------------------------------------------------------------------------

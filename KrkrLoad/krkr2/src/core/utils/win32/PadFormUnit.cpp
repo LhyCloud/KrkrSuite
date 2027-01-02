@@ -33,15 +33,7 @@ __fastcall TTVPPadForm::TTVPPadForm(TComponent* Owner, bool ismain)
 	init(this);
 #endif
 	// adjust components
-	ToolBar->Left = 0;
-	ToolBar->Top = ClientHeight - ToolBar->Height;
-	StatusBar->Left = ToolBar->Width;
-	StatusBar->Top = ClientHeight - StatusBar->Height;
-	StatusBar->Width = ClientWidth - ToolBar->Width;
-	Memo->Left = 0;
-	Memo->Top = 0;
-	Memo->Width = ClientWidth;
-	Memo->Height = ClientHeight-StatusBar->Height;
+	LayoutMemo();
 
 
 	// set hot keys
@@ -79,6 +71,47 @@ __fastcall TTVPPadForm::TTVPPadForm(TComponent* Owner, bool ismain)
 
 		prof->ReadStrings(section, "content", Memo->Lines);
 	}
+}
+//---------------------------------------------------------------------------
+void TTVPPadForm::LayoutMemo()
+{
+	if (!Memo) return;
+	int cw = ClientWidth;
+	int ch = ClientHeight;
+	if (ToolBar)
+	{
+		ToolBar->Left = 0;
+		ToolBar->Top = ch - ToolBar->Height;
+	}
+	if (StatusBar)
+	{
+		StatusBar->Left = ToolBar ? ToolBar->Width : 0;
+		StatusBar->Top = ch - StatusBar->Height;
+		StatusBar->Width = cw - (ToolBar ? ToolBar->Width : 0);
+	}
+	Memo->Left = 0;
+	Memo->Top = 0;
+	Memo->Width = cw;
+	Memo->Height = ch - (StatusBar && StatusBar->Visible ? StatusBar->Height : 0);
+}
+//---------------------------------------------------------------------------
+int TTVPPadForm::getWidth() const
+{
+	return TWinControl::getWidth();
+}
+void TTVPPadForm::setWidth(int v)
+{
+	TWinControl::setWidth(v);
+	LayoutMemo();
+}
+int TTVPPadForm::getHeight() const
+{
+	return TWinControl::getHeight();
+}
+void TTVPPadForm::setHeight(int v)
+{
+	TWinControl::setHeight(v);
+	LayoutMemo();
 }
 //---------------------------------------------------------------------------
 void __fastcall TTVPPadForm::FormDestroy(TObject *Sender)
@@ -403,6 +436,7 @@ bool __fastcall TTVPPadForm::GetStatusBarVisible(void) const
 void __fastcall TTVPPadForm::SetStatusBarVisible(bool vis)
 {
 	StatusBar->Visible = vis;
+	LayoutMemo();
 }
 //---------------------------------------------------------------------------
 tjs_int __fastcall TTVPPadForm::GetScrollBarsVisible(void) const
@@ -561,5 +595,3 @@ void __fastcall TTVPPadForm::ShowOnTopMenuItemClick(TObject *Sender)
 	FormStyle = FormStyle == fsStayOnTop ? fsNormal : fsStayOnTop;
 }
 //---------------------------------------------------------------------------
-
-

@@ -26,7 +26,7 @@
 //---------------------------------------------------------------------------
 // TVPInitWideNativeFunctions
 //---------------------------------------------------------------------------
-static void TVPInitWideNativeFunctions()
+void TVPInitWideNativeFunctions()
 {
 #ifdef TVP_USE_WIDE_NATIVE_FUNCS
 	// retrieve function pointer from each module
@@ -44,10 +44,9 @@ static void TVPInitWideNativeFunctions()
 	for(tjs_int i = 0; i<n; i++)
 	{
 		tTVPWideNativeFunc * p = TVPWideNativeFuncs + i;
-		HMODULE module = GetModuleHandle(p->Module);
+		HMODULE module = GetModuleHandleA(p->Module);
+		if(!module) module = LoadLibraryA(p->Module);
 		if(module) *(p->Ptr) = (void*)GetProcAddress(module, p->Name);
 	}
 #endif
 }
-//---------------------------------------------------------------------------
-#pragma startup TVPInitWideNativeFunctions 64

@@ -245,6 +245,10 @@ public:
 	//------------------------------------
 	WXLRESULT MSWWindowProc(WXUINT message, WXWPARAM wParam, WXLPARAM lParam)
 	{
+		if(message == WM_COMMAND && lParam == 0 && HIWORD(wParam) <= 1)
+		{
+			if(TVPDispatchMenuCommand((UINT)LOWORD(wParam))) return 0;
+		}
 //		if ( message >= WM_USER && message < WM_USER + 200 )
 		{
 #ifdef _DEBUG

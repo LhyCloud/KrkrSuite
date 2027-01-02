@@ -6,6 +6,7 @@
 #include <cstdio>
 
 extern int TVPRunEngineApplication(int argc, char **argv);
+extern void TVPInitWideNativeFunctions();
 extern HINSTANCE HInstance;
 
 namespace {
@@ -235,6 +236,11 @@ extern "C" __declspec(dllexport) int __cdecl KrkrEngineStartW(
 	g_running = true;
 
 	Log(L"启动自编译 KiriKiri2 引擎，ExePath=" + argvStorage[0]);
+	// This used to be done by "#pragma startup" in the original EXE build.
+	// In the DLL build the CRT never calls it, which leaves every proc*W
+	// function NULL and forces the ANSI fallbacks (broken on CJK locales).
+	TVPInitWideNativeFunctions();
+
 	const int result = TVPRunEngineApplication(__argc, __argv);
 
 	g_running = false;

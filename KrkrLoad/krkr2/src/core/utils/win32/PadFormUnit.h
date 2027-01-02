@@ -90,6 +90,12 @@ public:
 public:		// ユーザー宣言
 	__fastcall TTVPPadForm(TComponent* Owner, bool ismain = false);
 
+	void LayoutMemo();
+	virtual int getWidth() const;
+	virtual void setWidth(int v);
+	virtual int getHeight() const;
+	virtual void setHeight(int v);
+
 	void __fastcall GoToLine(int line);
 	void __fastcall SetLines(const ttstr & lines);
 	ttstr __fastcall GetLines() const;

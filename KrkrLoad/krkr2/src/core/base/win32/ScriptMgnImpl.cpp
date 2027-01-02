@@ -23,6 +23,8 @@
 #include "StorageImpl.h"
 #include "tjsDebug.h"
 #include "tjsError.h"
+#include <stdio.h>
+#include <stdlib.h>
 
 static void TVPEnsureTJSMessageNames()
 {

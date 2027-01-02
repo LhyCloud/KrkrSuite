@@ -9512,7 +9512,7 @@ TJS_BEGIN_NATIVE_PROP_DECL(hasImage)
 	TJS_BEGIN_NATIVE_PROP_SETTER
 	{
 		TJS_GET_NATIVE_INSTANCE(/*var. name*/_this, /*var. type*/tTJSNI_Layer);
-		_this->SetHasImage((bool)*param);
+		_this->SetHasImage(param->AsInteger() != 0);
 		return TJS_S_OK;
 	}
 	TJS_END_NATIVE_PROP_SETTER
@@ -9989,4 +9989,3 @@ iTJSDispatch2 * TVPGetObjectFrom_NI_BaseLayer(tTJSNI_BaseLayer * layer)
 	return disp;
 }
 //---------------------------------------------------------------------------
-
